@@ -38,24 +38,52 @@ if (process.env.RUN_COVERAGE == '1') {
 
 const config: HardhatUserConfig = {
   networks: {
-    hardhat: {
-      allowUnlimitedContractSize: false,
+    'jbc': { url: 'https://rpc-l1.jibchain.net' },
+    'kub': { url: 'https://rpc.bitkubchain.io' },
+    'tkub': { url: 'https://rpc-testnet.bitkubchain.io' },
+    'tmonad': { url: 'https://testnet-rpc.monad.xyz' },
+  },
+  etherscan: {
+    apiKey: {
+      'jbc': 'empty',
+      'kub': 'empty',
+      'tkub': 'empty',
+      'tmonad': 'empty'
     },
-    mainnet: {
-      url: `https://mainnet.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    ropsten: {
-      url: `https://ropsten.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    rinkeby: {
-      url: `https://rinkeby.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    goerli: {
-      url: `https://goerli.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
-    kovan: {
-      url: `https://kovan.infura.io/v3/${process.env.INFURA_API_KEY}`,
-    },
+    customChains: [
+      {
+        network: "jbc",
+        chainId: 8899,
+        urls: {
+          apiURL: "https://exp.jibchain.net/api",
+          browserURL: "https://exp.jibchain.net"
+        }
+      },
+      {
+        network: "kub",
+        chainId: 96,
+        urls: {
+          apiURL: "https://www.kubscan.com/api",
+          browserURL: "https://www.kubscan.com"
+        }
+      },
+      {
+        network: "tkub",
+        chainId: 25925,
+        urls: {
+          apiURL: "https://testnet.kubscan.com/api",
+          browserURL: "https://www.kubscan.com"
+        }
+      },
+      {
+        network: "tmonad",
+        chainId: 10143,
+        urls: {
+          apiURL: "https://api.socialscan.io/monad-testnet/v1/explorer/command_api/contract",
+          browserURL: "https://testnet.monadexplorer.com"
+        }
+      }
+    ]
   },
   solidity: {
     compilers: [DEFAULT_COMPILER_SETTINGS],
